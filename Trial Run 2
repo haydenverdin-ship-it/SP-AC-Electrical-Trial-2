@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SP AC & Electrical | Home Specialist</title>
+  <style>
+    :root {
+      --blue: #0053a6;
+      --yellow: #ffc800;
+      --dark: #111827;
+      --light: #f3f4f6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #ffffff;
+      color: #111827;
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--blue);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .logo span {
+      color: var(--yellow);
+    }
+
+    nav a {
+      color: white;
+      margin-left: 1rem;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--yellow);
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3rem 1.5rem 2.5rem;
+      background: linear-gradient(135deg, var(--blue), #022a4f);
+      color: white;
+    }
+
+    .hero-text {
+      max-width: 540px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero h2 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      color: #e5e7eb;
+    }
+
+    .hero p {
+      margin-bottom: 1.5rem;
+      color: #e5e7eb;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-primary {
+      background: var(--yellow);
+      color: #1f2933;
+      border: none;
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .hero-side-box {
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 0.75rem;
+      padding: 1rem 1.25rem;
+      max-width: 320px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      margin-top: 1.5rem;
+    }
+
+    .hero-side-box h3 {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-side-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+
+    .hero-side-box li::before {
+      content: "• ";
+      color: var(--yellow);
+    }
+
+    section {
+      padding: 2.5rem 1.5rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--dark);
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: #4b5563;
+      margin-bottom: 1.5rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--light);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      border: 1px solid #e5e7eb;
+    }
+
+    .card h3 {
+      margin-bottom: 0.4rem;
+      font-size: 1.05rem;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+
+    .badge-small {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: #374151;
+      background: #e5e7eb;
+      border-radius: 999px;
+      padding: 0.1rem 0.55rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .highlight {
+      background: #fef9c3;
+      border-left: 4px solid var(--yellow);
+      padding: 1rem 1.25rem;
+      border-radius: 0.5rem;
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    .list {
+      list-style: none;
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+
+    .list li {
+      margin-bottom: 0.45rem;
+    }
+
+    .list li::before {
+      content: "✓ ";
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .contact-box {
+      background: var(--light);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      border: 1px solid #e5e7eb;
+      font-size: 0.9rem;
+      color: #374151;
+    }
+
+    .contact-line {
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-form {
+      margin-top: 0.75rem;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .contact-form label {
+      font-size: 0.8rem;
+      color: #4b5563;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.45rem 0.55rem;
+      border-radius: 0.35rem;
+      border: 1px solid #d1d5db;
+      font-size: 0.85rem;
+      font-family: inherit;
+    }
+
+    .contact-form textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .contact-form button {
+      margin-top: 0.3rem;
+      background: var(--blue);
+      color: white;
+      border: none;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .contact-form button:hover {
+      filter: brightness(1.05);
+    }
+
+    footer {
+      background: #0b1220;
+      color: #9ca3af;
+      font-size: 0.8rem;
+      padding: 1.25rem 1.5rem;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding-top: 2rem;
+      }
+
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .two-column {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      SP <span>AC & Electrical</span>
+    </div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#about">Why Choose Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <div class="badge">Home Specialist • AC, Electrical & Marine</div>
+      <h1>Fast, Reliable AC & Electrical Work You Can Trust.</h1>
+      <h2>SP AC & Electrical – Home Specialist serving Houma and South Louisiana.</h2>
+      <p>
+        We handle residential, commercial, and marine electrical work – from AC installs to panel work and boats.
+        High-quality work at a fast pace, with 24/7 service when you need it most.
+      </p>
+      <div class="hero-actions">
+        <a href="tel:19857725897" class="btn-primary">Call Now: (985) 772-5897</a>
+        <a href="#contact" class="btn-outline">Request a Call Back</a>
+      </div>
+      <div class="highlight">
+        4+ years of hands-on AC, electrical, and marine experience. 
+        Local, responsive, and extremely reliable for Houma and surrounding areas.
+      </div>
+    </div>
+
+    <div class="hero-side-box">
+      <h3>Why people choose SP AC & Electrical</h3>
+      <ul>
+        <li>High-quality AC & electrical work</li>
+        <li>Fast response and project turnaround</li>
+        <li>Extremely reliable and on schedule</li>
+        <li>Residential, commercial, and marine (boats)</li>
+        <li>24/7 emergency service available</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2 class="section-title">Our Core Services</h2>
+    <p class="section-subtitle">
+      Full-service AC, electrical, and marine electrical work for homes, small businesses, and boat owners in and around Houma, LA.
+    </p>
+
+    <div class="services-grid">
+      <div class="card">
+        <div class="badge-small">Residential • Commercial</div>
+        <h3>AC Install</h3>
+        <p>
+          Professional installation of new air conditioning systems sized and set up correctly for your home or business so you stay comfortable in South Louisiana heat.
+        </p>
+      </div>
+      <div class="card">
+        <div class="badge-small">Residential • Commercial</div>
+        <h3>AC Repair & Maintenance</h3>
+        <p>
+          Fast diagnosis and repair of AC problems, plus routine maintenance to keep your system running efficiently and prevent breakdowns.
+        </p>
+      </div>
+      <div class="card">
+        <div class="badge-small">Electrical</div>
+        <h3>Panel & Electrical Work</h3>
+        <p>
+          Breaker panel upgrades, troubleshooting, new circuits, outlets, and lighting – focused on safety, clean work, and code-compliant installations.
+        </p>
+      </div>
+      <div class="card">
+        <div class="badge-small">Marine • Boats</div>
+        <h3>Marine Electrical (Boats)</h3>
+        <p>
+          DC and AC systems on boats, battery and charging systems, lighting, and general marine electrical troubleshooting for vessels in the South Louisiana area.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="two-column">
+      <div>
+        <h2 class="section-title">Home Specialist in Houma, LA</h2>
+        <p class="section-subtitle">
+          SP AC & Electrical is built on doing high-quality work, moving with urgency, and being there when customers call – day or night.
+        </p>
+        <ul class="list">
+          <li>4+ years of experience in AC, electrical, and marine electrical work.</li>
+          <li>Fast-paced work without cutting corners.</li>
+          <li>24/7 service available for urgent issues.</li>
+          <li>Serving Houma, LA and the surrounding South Louisiana area.</li>
+          <li>Respect for your home, time, and budget on every job.</li>
+        </ul>
+      </div>
+
+      <div class="contact-box" id="contact">
+        <h3 style="margin-bottom:0.5rem; font-size:1.1rem; color:#111827;">
+          Get in Touch
+        </h3>
+        <p class="contact-line">
+          Call, text, or send a message and we’ll get back to you as soon as possible.
+        </p>
+        <p class="contact-line">
+          Phone: <strong>(985) 772-5897</strong>
+        </p>
+        <p class="contact-line">
+          Email: <strong>homespecialisthouma@gmail.com</strong>
+        </p>
+        <p class="contact-line">
+          Location: Houma, LA • Serving South Louisiana
+        </p>
+
+        <!-- Simple contact form (you can hook this to an email service or backend later) -->
+        <form class="contact-form" onsubmit="alert('Thank you! Your message has been sent.'); return false;">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" type="text" placeholder="Your name" required />
+          </div>
+          <div>
+            <label for="phone">Phone</label>
+            <input id="phone" type="tel" placeholder="Best number to reach you" required />
+          </div>
+          <div>
+            <label for="message">What do you need help with?</label>
+            <textarea id="message" placeholder="AC install, AC repair, panel work, boat electrical, etc." required></textarea>
+          </div>
+          <button type="submit">Send Message</button>
+        </form>
+
+        <p style="margin-top:0.75rem; font-size:0.8rem; color:#6b7280;">
+          For fastest response, call or text. Online requests are monitored daily.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> SP AC & Electrical · Home Specialist · All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
